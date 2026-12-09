@@ -1,3 +1,4 @@
+"""Decode PointSet and Triangles binary payloads."""
 
 import struct
 

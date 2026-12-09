@@ -1,3 +1,5 @@
+"""Application exceptions raised by the Triangulator service."""
+
 
 class TriangulatorError(Exception):
     """Base exception for the Triangulator application."""

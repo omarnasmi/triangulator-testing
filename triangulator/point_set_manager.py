@@ -16,7 +16,6 @@ from triangulator.errors import (
     PointSetNotFoundError,
 )
 
-
 POINT_SET_MANAGER_URL: Final = os.environ.get(
     "POINT_SET_MANAGER_URL",
     "http://localhost:5001",

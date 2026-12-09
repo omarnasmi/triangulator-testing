@@ -4,6 +4,7 @@ import statistics
 import time
 
 import pytest
+
 from triangulator.decoder import decode_point_set
 from triangulator.encoder import encode_point_set, encode_triangle_set
 
