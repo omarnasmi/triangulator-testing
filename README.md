@@ -119,6 +119,8 @@ C'est ce composant qui sera l'objet de vos travaux.
 Le `Triangulator` permet de calculer la triangulation des ensembles de points.
 Comme il ne stocke aucune données lui-même, il doit récupérer les ensembles
 de points auprès du `PointSetManager` pour pouvoir réaliser les calculs.
+L'URL du `PointSetManager` est configurable avec la variable d'environnement
+`POINT_SET_MANAGER_URL` (par défaut : `http://localhost:5001`).
 
 Cette fonctionnalité est également accessible au travers d'une API HTTP,
 décrite dans sa spécification OpenAPI [triangulator.yml](api/triangulator.yml).
@@ -183,6 +185,20 @@ réimplémenter un serveur web.
 Le lancement de votre serveur `Triangulator` doit donc être possible dans un
 environnement ne contenant que les dépendances présentes dans le fichier
 `requirements.txt` qui est fourni.
+
+### Lancement du serveur
+
+Depuis la racine du projet, activez l'environnement virtuel puis lancez :
+
+```powershell
+.\venv\Scripts\Activate.ps1
+make run
+```
+
+Le serveur écoute sur `http://127.0.0.1:5000`. La commande `make run` charge
+la configuration depuis `.env` via `python-dotenv`, inclus dans
+`dev_requirements.txt`. Vérifiez que le `PointSetManager` configuré par
+`POINT_SET_MANAGER_URL` est lui aussi démarré.
 
 Vous avez aussi à votre disposition les bibliothèques présentes dans le fichier
 `dev_requirements.txt`, notamment :

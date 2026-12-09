@@ -1,6 +1,6 @@
 """End-to-end tests for the Triangulator service."""
 
-from decoder import decode_triangle_set
+from triangulator.decoder import decode_triangle_set
 
 
 def test_complete_triangulation_flow(
@@ -24,7 +24,7 @@ def test_complete_triangulation_flow(
     assert response.status_code == 200
     assert response.headers["content-type"] == "application/octet-stream"
 
-    vertices, triangles = decode_triangle_set(response.content)
+    vertices, triangles = decode_triangle_set(response.data)
 
     assert vertices == points
     assert len(triangles) == 2

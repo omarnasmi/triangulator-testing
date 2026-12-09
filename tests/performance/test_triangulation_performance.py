@@ -5,7 +5,7 @@ import statistics
 import time
 
 import pytest
-from triangulation import triangulate
+from triangulator.triangulation import triangulate
 
 NUMBER_OF_RUNS = 5
 

@@ -4,8 +4,8 @@ import statistics
 import time
 
 import pytest
-from decoder import decode_point_set
-from encoder import encode_point_set, encode_triangle_set
+from triangulator.decoder import decode_point_set
+from triangulator.encoder import encode_point_set, encode_triangle_set
 
 NUMBER_OF_RUNS = 5
 MAX_DECODE_TIME = 0.10

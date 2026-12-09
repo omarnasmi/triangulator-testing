@@ -1,17 +1,20 @@
 test:
-	pytest
+	python -m pytest
 
 unit_test:
-	pytest -m "not performance"
+	python -m pytest -m "not performance"
 
 perf_test:
-	pytest -m performance
+	python -m pytest -m performance
 
 coverage:
-	coverage run -m pytest && coverage report --show-missing --fail-under=90
+	coverage run -m pytest && coverage report --show-missing --fail-under=100
 
 lint:
 	ruff check
 
 doc:
-	pdoc --html --output-dir docs --force .
+	pdoc --html -o docs --force triangulator
+
+run:
+	python -m flask --app triangulator.app:create_app run --debug
